@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="Aarav's Typing Speed Tester — A premium, high-precision typing benchmark suite featuring real-time physical key mirroring, live WPM analytics, and customized difficulty passages.">
+  <meta name="theme-color" content="#0a0d14">
+  <title>Aarav's Typing Speed Tester | Master Your Typing Speed</title>
+
+  <!-- Google Fonts: Outfit (UI) & JetBrains Mono (Code/Typing) with fallback support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background lighting / luxury glow -->
+  <div class="ambient-glow glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom" aria-hidden="true"></div>
+
+  <!-- Main Application Wrapper -->
+  <div class="app-container">
+
+    <!-- 1. Header / Navigation Bar -->
+    <header class="app-header">
+      <div class="header-inner">
+        <a href="#hero" class="brand-identity" aria-label="Aarav's Typing Speed Tester Home">
+          <div class="brand-logo">
+            <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="10" fill="url(#gold-grad-logo)" />
+              <path d="M12 28L18.5 12H21.5L28 28H24.8L23.3 24H16.7L15.2 28H12ZM17.6 21.5H22.4L20 15.3H19.9L17.6 21.5Z" fill="#0A0D14" />
+              <circle cx="20" cy="8" r="2" fill="#D4AF37" />
+              <defs>
+                <linearGradient id="gold-grad-logo" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F3E5AB" />
+                  <stop offset="0.5" stop-color="#D4AF37" />
+                  <stop offset="1" stop-color="#996515" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Aarav's <span class="gold-gradient-text">Typing Tester</span></span>
+            <span class="brand-tag">PRECISION BENCHMARK</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="nav-menu" aria-label="Main Navigation">
+          <a href="#hero" class="nav-link active" data-nav="hero">Home</a>
+          <a href="#test-section" class="nav-link" data-nav="test">Typing Test</a>
+          <a href="#about-section" class="nav-link" data-nav="about">About & Metrics</a>
+        </nav>
+
+        <!-- Utility Actions: Sound, Theme, CTA -->
+        <div class="header-actions">
+          <button id="soundToggleBtn" class="action-icon-btn" title="Toggle Mechanical Keyboard Audio" aria-label="Toggle typing sound">
+            <span class="sound-icon-wrapper">
+              <svg id="soundOffIcon" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <svg id="soundOnIcon" class="icon-svg hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </span>
+            <span class="action-btn-label">Sound</span>
+          </button>
+
+          <button id="themeToggleBtn" class="action-icon-btn" title="Toggle Visual Theme" aria-label="Toggle light or dark theme">
+            <svg id="themeMoonIcon" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="themeSunIcon" class="icon-svg hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <a href="#test-section" class="btn btn-primary btn-sm header-cta">
+            <span>Start Test</span>
+            <svg class="btn-arrow" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Main Dashboard & Hero Section -->
+    <main id="main-content">
+      <section id="hero" class="hero-section">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>Commercial SaaS Typing Precision Engine</span>
+          </div>
+
+          <h1 class="hero-title">
+            Master Your <span class="gold-gradient-text">Typing Speed.</span>
+          </h1>
+
+          <p class="hero-description">
+            Challenge yourself, improve your accuracy and discover how fast your fingers can fly. Experience real-time physical keystroke synchronization with analytical feedback.
+          </p>
+
+          <div class="hero-cta-group">
+            <button id="heroStartBtn" class="btn btn-primary btn-lg pulse-glow">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span>Start Typing</span>
+            </button>
+            <a href="#about-section" class="btn btn-secondary btn-lg">
+              <span>View Methodology</span>
+            </a>
+          </div>
+
+          <!-- Feature & Statistic Introduction Cards -->
+          <div class="dashboard-metric-cards">
+            <div class="metric-intro-card">
+              <div class="card-icon-wrap">
+                <svg class="intro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"></path>
+                </svg>
+              </div>
+              <div class="card-text-wrap">
+                <div class="card-label">Words Per Minute</div>
+                <div class="card-highlight gold-gradient-text">Standard WPM Metric</div>
+                <p class="card-desc">Standardized 5-character word velocity computed dynamically in real time.</p>
+              </div>
+            </div>
+
+            <div class="metric-intro-card">
+              <div class="card-icon-wrap">
+                <svg class="intro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="12" cy="12" r="6"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+              </div>
+              <div class="card-text-wrap">
+                <div class="card-label">Precision Accuracy</div>
+                <div class="card-highlight gold-gradient-text">100% Stroke Tracking</div>
+                <p class="card-desc">Character-by-character validation with strict error isolation and visual cues.</p>
+              </div>
+            </div>
+
+            <div class="metric-intro-card">
+              <div class="card-icon-wrap">
+                <svg class="intro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="M6 8H6.01M10 8H10.01M14 8H14.01M18 8H18.01M8 12H8.01M12 12H12.01M16 12H16.01M7 16H17"></path>
+                </svg>
+              </div>
+              <div class="card-text-wrap">
+                <div class="card-label">Typing Practice</div>
+                <div class="card-highlight gold-gradient-text">Physical Mirror Keyboard</div>
+                <p class="card-desc">Virtual QWERTY companion dynamically lights up and anticipates your keystrokes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Complete Typing Test Engine Section -->
+      <section id="test-section" class="typing-test-section">
+        <div class="section-container">
+          
+          <!-- Test Control Toolbar -->
+          <div class="test-controls-card">
+            <!-- Left: Difficulty Selectors -->
+            <div class="control-group">
+              <span class="control-label">Difficulty:</span>
+              <div class="segmented-control" id="difficultyControl" role="radiogroup" aria-label="Difficulty level">
+                <button type="button" class="segment-btn active" data-difficulty="easy" role="radio" aria-checked="true">Easy</button>
+                <button type="button" class="segment-btn" data-difficulty="medium" role="radio" aria-checked="false">Medium</button>
+                <button type="button" class="segment-btn" data-difficulty="hard" role="radio" aria-checked="false">Hard</button>
+              </div>
+            </div>
+
+            <!-- Middle: Duration Selectors -->
+            <div class="control-group">
+              <span class="control-label">Time Duration:</span>
+              <div class="segmented-control" id="durationControl" role="radiogroup" aria-label="Test duration">
+                <button type="button" class="segment-btn" data-duration="15" role="radio" aria-checked="false">15s</button>
+                <button type="button" class="segment-btn active" data-duration="30" role="radio" aria-checked="true">30s</button>
+                <button type="button" class="segment-btn" data-duration="60" role="radio" aria-checked="false">60s</button>
+                <button type="button" class="segment-btn" data-duration="120" role="radio" aria-checked="false">120s</button>
+              </div>
+            </div>
+
+            <!-- Right: Passage and Reset Actions -->
+            <div class="control-actions">
+              <button id="newPassageBtn" class="btn btn-secondary btn-sm" title="Generate a different passage">
+                <svg class="action-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                </svg>
+                <span>New Passage</span>
+              </button>
+
+              <button id="restartBtn" class="btn btn-outline btn-sm" title="Restart current test (or press Tab + Enter)">
+                <svg class="action-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 4v6h6M23 20v-6h-6"></path>
+                  <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+                </svg>
+                <span>Restart</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Statistics HUD -->
+          <div class="live-hud">
+            <!-- Timer Display with radial ring / bar -->
+            <div class="hud-stat-box timer-stat-box">
+              <div class="hud-stat-inner">
+                <div class="hud-icon-wrap timer-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <span class="hud-label">Time Remaining</span>
+                  <div class="hud-value-row">
+                    <span id="liveTimer" class="hud-value timer-value">30</span>
+                    <span class="hud-unit">s</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Linear progress bar underneath -->
+              <div class="hud-progress-track">
+                <div id="timerProgressBar" class="hud-progress-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <!-- Live WPM -->
+            <div class="hud-stat-box">
+              <div class="hud-stat-inner">
+                <div class="hud-icon-wrap wpm-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="hud-label">Words / Min (WPM)</span>
+                  <div class="hud-value-row">
+                    <span id="liveWpm" class="hud-value">0</span>
+                    <span class="hud-unit">wpm</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Accuracy -->
+            <div class="hud-stat-box">
+              <div class="hud-stat-inner">
+                <div class="hud-icon-wrap acc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="6"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <span class="hud-label">Accuracy Rate</span>
+                  <div class="hud-value-row">
+                    <span id="liveAccuracy" class="hud-value">100</span>
+                    <span class="hud-unit">%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Keystroke Counts -->
+            <div class="hud-stat-box counts-stat-box">
+              <div class="hud-stat-inner">
+                <div class="hud-icon-wrap counts-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <span class="hud-label">Stroke Breakdown</span>
+                  <div class="character-counts-row">
+                    <span class="count-tag count-correct" title="Correct Characters">
+                      <span id="liveCorrect">0</span> ✓
+                    </span>
+                    <span class="count-divider">/</span>
+                    <span class="count-tag count-wrong" title="Incorrect Characters">
+                      <span id="liveWrong">0</span> ✕
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typing Stage & Passage Box -->
+          <div class="typing-stage-card" id="typingStage">
+            <!-- Focus Guide Overlay (Disappears once focused or typing starts) -->
+            <div id="focusBanner" class="focus-guide-banner">
+              <div class="focus-pulse-dot"></div>
+              <span>Click here or press any key to focus & start typing</span>
+              <kbd class="shortcut-pill">Type to start</kbd>
+            </div>
+
+            <!-- Invisible Master Input: handles desktop physical typing & mobile software keyboards -->
+            <input 
+              type="text" 
+              id="hiddenInput" 
+              class="hidden-input" 
+              autocomplete="off" 
+              autocorrect="off" 
+              autocapitalize="off" 
+              spellcheck="false" 
+              tabindex="0"
+              aria-label="Typing test input field"
+            />
+
+            <!-- Passage Text Container -->
+            <div class="passage-wrapper" id="passageWrapper">
+              <div id="passageContainer" class="passage-display" aria-live="polite">
+                <!-- Spans with characters injected dynamically by script.js -->
+              </div>
+            </div>
+
+            <!-- Bottom Progress & Helper Hints -->
+            <div class="passage-footer">
+              <div class="passage-hint">
+                <span class="hint-bullet">•</span>
+                <span id="passageCategoryHint">Difficulty: <strong>Easy</strong> | Topic: Inspiring Science</span>
+              </div>
+              <div class="passage-progress">
+                <span id="passageProgressText">0% Complete</span>
+                <div class="mini-progress-bar">
+                  <div id="passageProgressFill" class="mini-progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Interactive Virtual QWERTY Keyboard -->
+          <div class="virtual-keyboard-section" id="keyboardContainer" aria-label="Visual Keystroke Companion">
+            <div class="keyboard-header">
+              <div class="keyboard-title">
+                <svg class="kb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <line x1="6" y1="8" x2="6.01" y2="8"></line>
+                  <line x1="10" y1="8" x2="10.01" y2="8"></line>
+                  <line x1="14" y1="8" x2="14.01" y2="8"></line>
+                  <line x1="18" y1="8" x2="18.01" y2="8"></line>
+                  <line x1="8" y1="12" x2="8.01" y2="12"></line>
+                  <line x1="12" y1="12" x2="12.01" y2="12"></line>
+                  <line x1="16" y1="12" x2="16.01" y2="12"></line>
+                  <line x1="7" y1="16" x2="17" y2="16"></line>
+                </svg>
+                <span>Hardware Keystroke Mirror</span>
+              </div>
+              <div class="keyboard-legend">
+                <span class="legend-item"><span class="legend-dot dot-active"></span>Active Stroke</span>
+                <span class="legend-item"><span class="legend-dot dot-next"></span>Next Expected Key</span>
+                <span class="legend-item"><span class="legend-dot dot-error"></span>Error Mistake</span>
+              </div>
+            </div>
+
+            <!-- QWERTY Layout Rows -->
+            <div class="keyboard-frame" id="virtualKeyboard">
+              
+              <!-- Row 1 -->
+              <div class="kb-row">
+                <button type="button" class="key key-dual" data-code="Backquote" data-char="`" data-shift="~" tabindex="-1">
+                  <span class="key-sub">~</span><span class="key-main">`</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Digit1" data-char="1" data-shift="!" tabindex="-1">
+                  <span class="key-sub">!</span><span class="key-main">1</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Digit2" data-char="2" data-shift="@" tabindex="-1">
+                  <span class="key-sub">@</span><span class="key-main">2</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Digit3" data-char="3" data-shift="#" tabindex="-1">
+                  <span class="key-sub">#</span><span class="key-main">3</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Digit4" data-char="4" data-shift="$" tabindex="-1">
+                  <span class="key-sub">$</span><span class="key-main">4</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Digit5" data-char="5" data-shift="%" tabindex="-1">
+                  <span class="key-sub">%</span><span class="key-main">5</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Digit6" data-char="6" data-shift="^" tabindex="-1">
+                  <span class="key-sub">^</span><span class="key-main">6</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Digit7" data-char="7" data-shift="&" tabindex="-1">
+                  <span class="key-sub">&amp;</span><span class="key-main">7</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Digit8" data-char="8" data-shift="*" tabindex="-1">
+                  <span class="key-sub">*</span><span class="key-main">8</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Digit9" data-char="9" data-shift="(" tabindex="-1">
+                  <span class="key-sub">(</span><span class="key-main">9</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Digit0" data-char="0" data-shift=")" tabindex="-1">
+                  <span class="key-sub">)</span><span class="key-main">0</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Minus" data-char="-" data-shift="_" tabindex="-1">
+                  <span class="key-sub">_</span><span class="key-main">-</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Equal" data-char="=" data-shift="+" tabindex="-1">
+                  <span class="key-sub">+</span><span class="key-main">=</span>
+                </button>
+                <button type="button" class="key key-special key-backspace" data-code="Backspace" tabindex="-1">
+                  <span class="key-label">⌫ Backspace</span>
+                </button>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="kb-row">
+                <button type="button" class="key key-special key-tab" data-code="Tab" tabindex="-1">
+                  <span class="key-label">Tab ⇥</span>
+                </button>
+                <button type="button" class="key" data-code="KeyQ" data-char="q" data-shift="Q" tabindex="-1">Q</button>
+                <button type="button" class="key" data-code="KeyW" data-char="w" data-shift="W" tabindex="-1">W</button>
+                <button type="button" class="key" data-code="KeyE" data-char="e" data-shift="E" tabindex="-1">E</button>
+                <button type="button" class="key" data-code="KeyR" data-char="r" data-shift="R" tabindex="-1">R</button>
+                <button type="button" class="key" data-code="KeyT" data-char="t" data-shift="T" tabindex="-1">T</button>
+                <button type="button" class="key" data-code="KeyY" data-char="y" data-shift="Y" tabindex="-1">Y</button>
+                <button type="button" class="key" data-code="KeyU" data-char="u" data-shift="U" tabindex="-1">U</button>
+                <button type="button" class="key" data-code="KeyI" data-char="i" data-shift="I" tabindex="-1">I</button>
+                <button type="button" class="key" data-code="KeyO" data-char="o" data-shift="O" tabindex="-1">O</button>
+                <button type="button" class="key" data-code="KeyP" data-char="p" data-shift="P" tabindex="-1">P</button>
+                <button type="button" class="key key-dual" data-code="BracketLeft" data-char="[" data-shift="{" tabindex="-1">
+                  <span class="key-sub">{</span><span class="key-main">[</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="BracketRight" data-char="]" data-shift="}" tabindex="-1">
+                  <span class="key-sub">}</span><span class="key-main">]</span>
+                </button>
+                <button type="button" class="key key-dual key-backslash" data-code="Backslash" data-char="\" data-shift="|" tabindex="-1">
+                  <span class="key-sub">|</span><span class="key-main">\</span>
+                </button>
+              </div>
+
+              <!-- Row 3 -->
+              <div class="kb-row">
+                <button type="button" class="key key-special key-caps" data-code="CapsLock" tabindex="-1">
+                  <span class="key-label">Caps Lock</span>
+                </button>
+                <button type="button" class="key" data-code="KeyA" data-char="a" data-shift="A" tabindex="-1">A</button>
+                <button type="button" class="key" data-code="KeyS" data-char="s" data-shift="S" tabindex="-1">S</button>
+                <button type="button" class="key" data-code="KeyD" data-char="d" data-shift="D" tabindex="-1">D</button>
+                <button type="button" class="key" data-code="KeyF" data-char="f" data-shift="F" tabindex="-1">
+                  <span class="homerow-bump"></span>F
+                </button>
+                <button type="button" class="key" data-code="KeyG" data-char="g" data-shift="G" tabindex="-1">G</button>
+                <button type="button" class="key" data-code="KeyH" data-char="h" data-shift="H" tabindex="-1">H</button>
+                <button type="button" class="key" data-code="KeyJ" data-char="j" data-shift="J" tabindex="-1">
+                  <span class="homerow-bump"></span>J
+                </button>
+                <button type="button" class="key" data-code="KeyK" data-char="k" data-shift="K" tabindex="-1">K</button>
+                <button type="button" class="key" data-code="KeyL" data-char="l" data-shift="L" tabindex="-1">L</button>
+                <button type="button" class="key key-dual" data-code="Semicolon" data-char=";" data-shift=":" tabindex="-1">
+                  <span class="key-sub">:</span><span class="key-main">;</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Quote" data-char="'" data-shift='"' tabindex="-1">
+                  <span class="key-sub">"</span><span class="key-main">'</span>
+                </button>
+                <button type="button" class="key key-special key-enter" data-code="Enter" tabindex="-1">
+                  <span class="key-label">Enter ↵</span>
+                </button>
+              </div>
+
+              <!-- Row 4 -->
+              <div class="kb-row">
+                <button type="button" class="key key-special key-shift-left" data-code="ShiftLeft" tabindex="-1">
+                  <span class="key-label">⇧ Shift</span>
+                </button>
+                <button type="button" class="key" data-code="KeyZ" data-char="z" data-shift="Z" tabindex="-1">Z</button>
+                <button type="button" class="key" data-code="KeyX" data-char="x" data-shift="X" tabindex="-1">X</button>
+                <button type="button" class="key" data-code="KeyC" data-char="c" data-shift="C" tabindex="-1">C</button>
+                <button type="button" class="key" data-code="KeyV" data-char="v" data-shift="V" tabindex="-1">V</button>
+                <button type="button" class="key" data-code="KeyB" data-char="b" data-shift="B" tabindex="-1">B</button>
+                <button type="button" class="key" data-code="KeyN" data-char="n" data-shift="N" tabindex="-1">N</button>
+                <button type="button" class="key" data-code="KeyM" data-char="m" data-shift="M" tabindex="-1">M</button>
+                <button type="button" class="key key-dual" data-code="Comma" data-char="," data-shift="<" tabindex="-1">
+                  <span class="key-sub">&lt;</span><span class="key-main">,</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Period" data-char="." data-shift=">" tabindex="-1">
+                  <span class="key-sub">&gt;</span><span class="key-main">.</span>
+                </button>
+                <button type="button" class="key key-dual" data-code="Slash" data-char="/" data-shift="?" tabindex="-1">
+                  <span class="key-sub">?</span><span class="key-main">/</span>
+                </button>
+                <button type="button" class="key key-special key-shift-right" data-code="ShiftRight" tabindex="-1">
+                  <span class="key-label">⇧ Shift</span>
+                </button>
+              </div>
+
+              <!-- Row 5 -->
+              <div class="kb-row">
+                <button type="button" class="key key-modifier" data-code="ControlLeft" tabindex="-1">Ctrl</button>
+                <button type="button" class="key key-modifier" data-code="MetaLeft" tabindex="-1">Cmd</button>
+                <button type="button" class="key key-modifier" data-code="AltLeft" tabindex="-1">Alt</button>
+                <button type="button" class="key key-space" data-code="Space" data-char=" " tabindex="-1">
+                  <span class="space-label">Spacebar</span>
+                </button>
+                <button type="button" class="key key-modifier" data-code="AltRight" tabindex="-1">Alt</button>
+                <button type="button" class="key key-modifier" data-code="MetaRight" tabindex="-1">Cmd</button>
+                <button type="button" class="key key-modifier" data-code="ControlRight" tabindex="-1">Ctrl</button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. About & Typing Insights Section -->
+      <section id="about-section" class="about-section">
+        <div class="section-container">
+          <div class="section-header">
+            <span class="section-eyebrow">Engineering Rigor & Ergonomics</span>
+            <h2 class="section-heading">How Aarav's Typing Engine Operates</h2>
+            <p class="section-subheading">A modern SaaS approach to touch typing mastery, metric computation, and biomechanical precision.</p>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-card">
+              <div class="about-card-badge">01</div>
+              <h3 class="about-card-title">Standard WPM Metric</h3>
+              <p class="about-card-text">
+                Typing industry standards define one word as exactly 5 typed characters (including punctuation and spaces). Aarav's engine calculates:
+              </p>
+              <div class="formula-box">
+                <code>WPM = (Correct Characters ÷ 5) ÷ Elapsed Minutes</code>
+              </div>
+              <p class="about-card-footnote">
+                This normalizes vocabulary variance and prevents short-word inflation.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-badge">02</div>
+              <h3 class="about-card-title">Real-Time Precision Accuracy</h3>
+              <p class="about-card-text">
+                Every physical keystroke is evaluated instant-by-instant against the reference passage:
+              </p>
+              <div class="formula-box">
+                <code>Accuracy % = (Correct Keystrokes ÷ Total Keystrokes) × 100</code>
+              </div>
+              <p class="about-card-footnote">
+                Mistakes are highlighted in soft crimson; backspace restores cursor flow.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-badge">03</div>
+              <h3 class="about-card-title">Biomechanical Mirroring</h3>
+              <p class="about-card-text">
+                The virtual keyboard listens directly to low-level hardware keyboard events (<code>keydown</code> / <code>keyup</code>), providing immediate tactile visual confirmation and highlighting the next required keycap with a gold halo.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <div class="about-card-badge">04</div>
+              <h3 class="about-card-title">Ergonomic Typing Tips</h3>
+              <ul class="about-tips-list">
+                <li><strong>Home Row Foundation:</strong> Rest index fingers lightly on the F and J bumps.</li>
+                <li><strong>Rhythm Over Rush:</strong> Consistent cadence minimizes muscle fatigue and error cascades.</li>
+                <li><strong>Gaze Alignment:</strong> Look ahead at the passage text, letting peripheral vision and muscle memory guide finger strokes.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. Results Modal Screen -->
+    <div id="resultsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
+      <div class="modal-backdrop"></div>
+      <div class="modal-dialog">
+        <!-- Confetti Canvas -->
+        <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+        <div class="results-header">
+          <div class="results-tier-badge" id="resultsTierBadge">
+            <span id="tierIcon">🏆</span>
+            <span id="tierTitle">Grandmaster Typist</span>
+          </div>
+          <h2 id="resultsTitle" class="results-title">Benchmark Complete</h2>
+          <p id="resultsSubtext" class="results-subtitle">Here is your comprehensive performance breakdown:</p>
+        </div>
+
+        <!-- Primary Stat Highlights -->
+        <div class="results-stats-grid">
+          <div class="result-metric-card highlight-wpm">
+            <span class="result-label">Net Speed</span>
+            <div class="result-value-row">
+              <span id="finalWpm" class="result-value gold-gradient-text">0</span>
+              <span class="result-unit">WPM</span>
+            </div>
+            <span class="result-tag" id="wpmCategoryTag">Top 5% Tier</span>
+          </div>
+
+          <div class="result-metric-card highlight-acc">
+            <span class="result-label">Accuracy</span>
+            <div class="result-value-row">
+              <span id="finalAccuracy" class="result-value">0</span>
+              <span class="result-unit">%</span>
+            </div>
+            <span class="result-tag" id="accQualityTag">High Precision</span>
+          </div>
+
+          <div class="result-metric-card">
+            <span class="result-label">Correct Chars</span>
+            <div class="result-value-row">
+              <span id="finalCorrect" class="result-value stat-green">0</span>
+            </div>
+            <span class="result-tag">Clean Keystrokes</span>
+          </div>
+
+          <div class="result-metric-card">
+            <span class="result-label">Errors</span>
+            <div class="result-value-row">
+              <span id="finalWrong" class="result-value stat-red">0</span>
+            </div>
+            <span class="result-tag">Uncorrected</span>
+          </div>
+
+          <div class="result-metric-card">
+            <span class="result-label">Total Strokes</span>
+            <div class="result-value-row">
+              <span id="finalTotalChars" class="result-value">0</span>
+            </div>
+            <span class="result-tag">Gross Input</span>
+          </div>
+
+          <div class="result-metric-card">
+            <span class="result-label">Test Time</span>
+            <div class="result-value-row">
+              <span id="finalDuration" class="result-value">30</span>
+              <span class="result-unit">sec</span>
+            </div>
+            <span class="result-tag" id="finalDifficultyTag">Medium Mode</span>
+          </div>
+        </div>
+
+        <!-- Professional Assessment Feedback -->
+        <div class="results-assessment-card">
+          <div class="assessment-heading">
+            <svg class="assessment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Performance Assessment</span>
+          </div>
+          <p id="assessmentText" class="assessment-body">
+            Exceptional accuracy and finger cadence. You maintain consistent speed with minimal hesitation across complex punctuation patterns.
+          </p>
+        </div>
+
+        <!-- Modal Action Buttons -->
+        <div class="results-action-row">
+          <button id="modalTryAgainBtn" class="btn btn-primary btn-lg">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 4v6h6M23 20v-6h-6"></path>
+              <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+            </svg>
+            <span>Try Again</span>
+          </button>
+
+          <button id="modalNewPassageBtn" class="btn btn-secondary btn-lg">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+            </svg>
+            <span>New Passage</span>
+          </button>
+
+          <button id="modalReturnHomeBtn" class="btn btn-outline btn-lg">
+            <span>Return to Dashboard</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Application Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="gold-gradient-text">Aarav's</span> Typing Speed Tester
+          </div>
+          <p class="footer-copy">
+            A premium commercial-grade SaaS typing test designed for maximum performance, tactile visual feedback, and responsive accessibility.
+          </p>
+        </div>
+
+        <div class="footer-shortcuts">
+          <div class="shortcuts-title">Keyboard Shortcuts</div>
+          <div class="shortcut-item"><kbd>Tab</kbd> + <kbd>Enter</kbd> <span>Restart Test</span></div>
+          <div class="shortcut-item"><kbd>Esc</kbd> <span>Close Results Modal</span></div>
+          <div class="shortcut-item"><kbd>Alt</kbd> + <kbd>N</kbd> <span>New Passage</span></div>
+        </div>
+
+        <div class="footer-legal">
+          <p>&copy; 2026 Aarav. Crafted with precision for high-velocity touch typists.</p>
+          <p class="legal-badge">Netlify Deploy Ready • Vanilla JS • Zero External Dependencies</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
